@@ -1,0 +1,22 @@
+---
+import { PROJECTS } from "../consts"
+import { demoCode } from "../../scripts/demo-code.js"
+import { guides } from "../guides"
+const { info } = Astro.props
+const recipe = guides[info.number]
+const functions: {name:string;code:string}[] = demoCode(info.slug)
+const snippet = functions.find(fn => fn.name === recipe.example)
+if (!snippet) throw new Error(`Missing example ${recipe.example} in ${info.slug}`)
+const comment = recipe.comment ?? recipe.exercise.split(". ")[0].replace(/\.?$/, ".")
+const related = PROJECTS.filter(p => p.slug !== info.slug && !p.hidden)
+  .map(p => ({ p, score: p.learnings.filter(l => info.learnings.includes(l)).length }))
+  .sort((a,b) => b.score - a.score).slice(0,3)
+---
+<h2 class="mt-4 font-semibold">Cómo construirlo</h2>
+<ol class="my-2 list-decimal space-y-2 pl-4 text-sm">
+  <li>{recipe.start}</li>
+  <li>{recipe.exercise}</li>
+</ol>
+<pre class="my-3 max-h-60 overflow-auto rounded bg-slate-950 p-3 text-xs text-white"><code>{`// ${comment}\n${snippet.code}`}</code></pre>
+<h2 class="mt-4 font-semibold">Proyectos relacionados</h2>
+{related.map(({p}) => <a class="block text-sm underline" href={`/${p.slug}`}>{p.title}</a>)}

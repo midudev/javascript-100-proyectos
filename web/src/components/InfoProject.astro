@@ -1,4 +1,5 @@
 ---
+import ProjectGuide from "./ProjectGuide.astro"
 import { REPO_URL } from "../consts"
 
 const { info, prev, next } = Astro.props
@@ -9,8 +10,8 @@ const button =
   "inline-flex flex-1 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2"
 ---
 
-<div class="hidden sm:block absolute left-4 bottom-4 px-8 py-1 rounded-lg">
-  <div class="font-bold mt-4 animate-fade-in-up">
+<div class="absolute max-sm:max-w-[70vw] max-sm:bg-neutral-500/25 max-sm:backdrop-blur-md max-sm:px-2 left-2 bottom-2 sm:left-4 sm:bottom-4 sm:px-8 py-1 rounded-lg">
+  <div class="hidden sm:block font-bold mt-4 animate-fade-in-up">
     <a
       class="text-xs items-center flex gap-2 hover:scale-110 transition"
       href="/"
@@ -67,10 +68,10 @@ const button =
     </summary>
     <div
       class:list={[
-        "absolute bottom-0 left-full ml-2 w-80 rounded-xl p-4 text-left shadow-xl ring-1 backdrop-blur-md",
+        "absolute bottom-full mb-2 left-0 sm:bottom-0 sm:left-full sm:ml-2 w-[min(85vw,24rem)] max-h-[70dvh] overflow-auto rounded-xl p-4 text-left shadow-xl ring-1 backdrop-blur-md",
         isDark
-          ? "bg-neutral-900/90 text-white ring-white/10"
-          : "bg-white/90 text-slate-900 ring-black/10",
+          ? "bg-neutral-900/98 text-white ring-white/10"
+          : "bg-white/98 text-slate-900 ring-black/10",
       ]}
     >
       <p class:list={["text-sm text-pretty", isDark ? "text-white/80" : "text-slate-700"]}>
@@ -93,6 +94,7 @@ const button =
           ))
         }
       </ul>
+      <ProjectGuide {info} />
       <div class="mt-4 flex gap-2">
         <a
           href={`${REPO_URL}/tree/main/${info.slug}`}

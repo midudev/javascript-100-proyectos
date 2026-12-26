@@ -1,7 +1,7 @@
 export const SITE_NAME = "100 proyectos de JavaScript"
 
 export const SITE_DESCRIPTION =
-  "Aprende JavaScript con 100 proyectos prácticos: juegos, clones de apps y herramientas con HTML, CSS y JavaScript. Código fuente y vídeo paso a paso, gratis."
+  "Aprende JavaScript con 100 proyectos: juegos, clones de apps y herramientas con HTML, CSS y JavaScript. Código fuente y vídeo paso a paso, gratis."
 
 export const REPO_URL = "https://github.com/midudev/javascript-100-proyectos"
 

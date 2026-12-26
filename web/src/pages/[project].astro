@@ -30,7 +30,14 @@ const pageURL = new URL(`/${info.slug}`, Astro.site).href
 const learnings = new Intl.ListFormat("es", { type: "conjunction" }).format(
   info.learnings
 )
-const description = `${info.description.trim().replace(/\.?$/, ".")} Practica ${learnings}. Código fuente${info.youtube ? " y vídeo" : ""} gratis.`
+const summary = info.description.trim().replace(/\.?$/, ".")
+const description = [
+  `${summary} Practica ${learnings}. Código fuente${info.youtube ? " y vídeo" : ""} gratis.`,
+  `${summary} Practica ${learnings}.`,
+  `${summary} Prueba la demo y consulta el código JavaScript paso a paso.`,
+  `${summary} Incluye demo y código fuente.`,
+].find(text => text.length <= 155) ?? summary
+const title = `${info.title} · Proyecto de JavaScript #${number}`
 const image = {
   src: `/projects/${number}.webp`,
   alt: `Captura de pantalla del proyecto ${info.title}`,
@@ -84,7 +91,7 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${info.title} · Proyecto de JavaScript #${number} | midudev`}
+  title={title.length <= 50 ? title + " | midudev" : title}
   description={description}
   image={image}
   type="article"
